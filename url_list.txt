@@ -1,0 +1,12 @@
+# 批量处理 URL 清单
+#   - 每行格式：<flag> <url>
+#   - flag = 0 表示要被处理；flag = 1 表示跳过（占位，用于暂时排除某些站点）
+#   - 分隔符可用空格 / 制表符 / 逗号 / 竖线
+#   - # 开头的行是注释，空行被忽略
+#
+# 注意：本工具不会修改这个文件。
+#       所有运行结果都会写到独立的 output/batch_report_<时间戳>.json。
+
+0  https://codewisp.ai/create
+0  https://laughchat.cn/home
+1  https://www.example.com/skip-this-one

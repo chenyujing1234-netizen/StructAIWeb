@@ -1,0 +1,37 @@
+# ===== Python =====
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# ===== 编辑器 / IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== 本项目运行时产物 =====
+# 爬取结果 JSON / 批量报告
+output/
+# GUI / runner 日志
+logs/
+*.log
+
+# ===== 用户私有配置（含 API Key，不应入库） =====
+# 真实配置，跟 config.example.yaml 区分
+config.yaml
+# GUI settings.json + vision_cache.json 的本地目录
+.structaiweb/
+# 训练好的视觉指纹缓存（按机器 / 账号生成）
+vision_cache.json
+
+# ===== 临时调试脚本 / 备份文件 =====
+_smoke_*.py
+*.bak
+*.tmp
+
+# ===== OS =====
+Thumbs.db
+.DS_Store

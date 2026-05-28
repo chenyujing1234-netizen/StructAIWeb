@@ -1,0 +1,39 @@
+# StructAIWeb 爬虫配置示例。复制为 config.yaml 后再修改。
+# 没有这个文件也能跑（程序使用内置默认值，并跳过 LLM 分析）。
+
+browser:
+  # 已运行的 Chrome 调试端口（启动 Chrome 时通过 --remote-debugging-port=9222 指定）
+  cdp_endpoint: "http://127.0.0.1:9222"
+
+crawl:
+  # 单次最多探索的页面数
+  max_pages: 12
+  # 单页等待时长（毫秒）
+  page_wait_ms: 2500
+  # 是否在新标签页打开探索（true 时不打扰用户当前标签页）
+  open_new_tab: true
+  # 强制只在与起始域名相同的站内链接里探索
+  same_site_only: true
+
+llm:
+  # 启用的 LLM provider。可选：none / openai / dashscope / deepseek / custom
+  # none 时跳过 LLM 整合与评分，只返回启发式抽取结果。
+  provider: "none"
+
+  # 自定义任意 OpenAI 兼容接口（custom 时使用）
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4o-mini"
+  api_key: ""
+
+  # 预置的 provider 模型名（也可在此覆盖）
+  presets:
+    openai:
+      base_url: "https://api.openai.com/v1"
+      model: "gpt-4o-mini"
+    dashscope:
+      # 通义千问 OpenAI 兼容接口
+      base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      model: "qwen-plus"
+    deepseek:
+      base_url: "https://api.deepseek.com/v1"
+      model: "deepseek-chat"
